@@ -1,0 +1,1796 @@
+
+if not getgenv().__panda_elc_cd581ce847ae484c then
+getgenv().__panda_elc_cd581ce847ae484c = true
+local jsonEncode = game:GetService("HttpService").JSONEncode
+task.spawn(function()
+    while task.wait(10) do
+        local ok, err = pcall(function()
+            request({
+                Url = "https://vss.pandadevelopment.net/execute_information",
+                Method = "POST",
+                Headers = {["Content-Type"] = "application/json"},
+                Body = jsonEncode(game:GetService("HttpService"), {
+                    slug_id = "cd581ce847ae484c",
+                    executor_name = identifyexecutor and identifyexecutor() or "Unknown",
+                    hardware_id = gethwid and gethwid() or "",
+                    job_id = tostring(game.JobId),
+                    place_id = tostring(game.PlaceId),
+                }),
+            })
+        end)
+        if not ok then
+            warn("[Panda VSS] Execute information failed:", err)
+        end
+    end
+end)
+end
+
+
+
+-- Panda Env Check
+do
+local _ENV_RESULTS = {}
+local _PASS = true
+
+pcall(function()
+  if debug then
+    debug.info = nil
+    debug.getinfo = nil
+  end
+end)
+pcall(function()
+  if decompile then decompile = function() return "" end end
+  if getscriptbytecode then getscriptbytecode = function() return "" end end
+  if dumpstring then dumpstring = function() return "" end end
+end)
+
+pcall(function()
+  if iscclosure then
+    _ENV_RESULTS.functions_hooked = false
+    _ENV_RESULTS.cclosure_loadstring = pcall(iscclosure, loadstring) and iscclosure(loadstring) or false
+    _ENV_RESULTS.cclosure_tostring = pcall(iscclosure, tostring) and iscclosure(tostring) or false
+    _ENV_RESULTS.cclosure_type = pcall(iscclosure, type) and iscclosure(type) or false
+  end
+end)
+
+pcall(function()
+  _ENV_RESULTS.has_hookfunction = (hookfunction ~= nil or hookmetamethod ~= nil)
+  if hookfunction then
+    local original = print
+    local hooked = false
+    local old = hookfunction(print, function(...)
+      hooked = true
+      return original(...)
+    end)
+    if old then hookfunction(print, old) end
+    _ENV_RESULTS.hookfunction_test = not hooked
+  end
+end)
+
+pcall(function()
+  _ENV_RESULTS.place_id = tostring(game.PlaceId)
+  _ENV_RESULTS.job_id = tostring(game.JobId)
+  _ENV_RESULTS.game_id = tostring(game.GameId)
+  _ENV_RESULTS.creator_id = tostring(game.CreatorId)
+end)
+
+pcall(function()
+  local Players = game:GetService("Players")
+  local lp = Players.LocalPlayer
+  if lp then
+    _ENV_RESULTS.user_id = tostring(lp.UserId)
+    _ENV_RESULTS.username = lp.Name
+    _ENV_RESULTS.display_name = lp.DisplayName
+  end
+end)
+
+pcall(function()
+  _ENV_RESULTS.has_getgenv = (getgenv ~= nil)
+  _ENV_RESULTS.has_getrenv = (getrenv ~= nil)
+  _ENV_RESULTS.has_getnamecallmethod = (getnamecallmethod ~= nil)
+  _ENV_RESULTS.has_newcclosure = (newcclosure ~= nil)
+  _ENV_RESULTS.has_iscclosure = (iscclosure ~= nil)
+  _ENV_RESULTS.has_checkcaller = (checkcaller ~= nil)
+  _ENV_RESULTS.has_getcallingscript = (getcallingscript ~= nil)
+end)
+
+pcall(function()
+  local RunService = game:GetService("RunService")
+  _ENV_RESULTS.is_studio = RunService:IsStudio()
+  _ENV_RESULTS.is_client = RunService:IsClient()
+  _ENV_RESULTS.is_server = RunService:IsServer()
+end)
+
+pcall(function()
+  _ENV_RESULTS.has_crypt = (crypt ~= nil)
+  if crypt then
+    _ENV_RESULTS.has_crypt_encrypt = (crypt.encrypt ~= nil)
+    _ENV_RESULTS.has_crypt_decrypt = (crypt.decrypt ~= nil)
+    _ENV_RESULTS.has_crypt_generatekey = (crypt.generatekey ~= nil)
+    _ENV_RESULTS.has_crypt_hash = (crypt.hash ~= nil)
+    _ENV_RESULTS.has_crypt_base64 = (crypt.base64encode ~= nil)
+  end
+  if syn and syn.crypt then
+    _ENV_RESULTS.has_syn_crypt = true
+  end
+end)
+
+pcall(function()
+  if gethwid then
+    _ENV_RESULTS.hwid = gethwid()
+  elseif getexecutorname and getexecutorname():lower():find("wave") then
+    _ENV_RESULTS.hwid = "wave_" .. tostring(game:GetService("Players").LocalPlayer.UserId)
+  end
+end)
+
+pcall(function()
+  local HttpService = game:GetService("HttpService")
+  _ENV_RESULTS.http_enabled = HttpService.HttpEnabled
+end)
+
+pcall(function()
+  local _, errMsg = pcall(function() game.IsLoaded = true end)
+  _ENV_RESULTS.luau_runtime = type(errMsg) == "string" and string.find(errMsg, "`") ~= nil
+end)
+
+pcall(function()
+  local ranTimes = 0
+  local conn = game:GetService("RunService").Heartbeat:Connect(function()
+    ranTimes = ranTimes + 1
+  end)
+  local attempts = 0
+  repeat
+    task.wait()
+    attempts = attempts + 1
+  until ranTimes >= 2 or attempts >= 8
+  conn:Disconnect()
+  _ENV_RESULTS.heartbeat_frames = ranTimes
+end)
+
+pcall(function()
+  local mem = 0
+  if gcinfo then
+    mem = gcinfo()
+  end
+  if mem == 0 then
+    local ok, result = pcall(collectgarbage, "count")
+    if ok and type(result) == "number" then
+      mem = result
+    end
+  end
+  _ENV_RESULTS.memory_kb = mem
+end)
+
+pcall(function()
+  local t0 = os.clock()
+  task.wait()
+  local elapsed = os.clock() - t0
+  _ENV_RESULTS.frame_time = elapsed
+end)
+
+pcall(function()
+  local count = 0
+  local lp = game:GetService("Players").LocalPlayer
+  if lp then
+    for _, child in ipairs(lp:GetChildren()) do
+      count = count + 1
+    end
+  end
+  _ENV_RESULTS.player_children = count
+end)
+
+pcall(function()
+  local clockVal = os.clock()
+  local tickVal = tick()
+  _ENV_RESULTS.os_clock = clockVal
+  _ENV_RESULTS.tick_val = tickVal
+  _ENV_RESULTS.time_consistent = (clockVal > 0 and tickVal > 0)
+end)
+
+pcall(function()
+  if getrawmetatable then
+    local mt = getrawmetatable(game)
+    if mt then
+      local nc = rawget(mt, "__namecall")
+      local idx = rawget(mt, "__index")
+      local ni = rawget(mt, "__newindex")
+      _ENV_RESULTS.namecall_is_c = (nc ~= nil and iscclosure ~= nil) and (pcall(iscclosure, nc) and iscclosure(nc)) or nil
+      _ENV_RESULTS.index_is_c = (idx ~= nil and iscclosure ~= nil) and (pcall(iscclosure, idx) and iscclosure(idx)) or nil
+      _ENV_RESULTS.newindex_is_c = (ni ~= nil and iscclosure ~= nil) and (pcall(iscclosure, ni) and iscclosure(ni)) or nil
+    end
+  end
+end)
+
+pcall(function()
+  if iscclosure then
+    local stdlib_targets = {
+      {"string_byte", string.byte},
+      {"string_sub", string.sub},
+      {"table_concat", table.concat},
+      {"math_random", math.random},
+      {"tostring", tostring},
+      {"type", type},
+      {"pcall", pcall},
+    }
+    local hooked = {}
+    for _, entry in ipairs(stdlib_targets) do
+      local name, fn = entry[1], entry[2]
+      local ok, result = pcall(iscclosure, fn)
+      if ok and not result then
+        table.insert(hooked, name)
+      end
+    end
+    _ENV_RESULTS.stdlib_hooked = hooked
+  end
+end)
+
+pcall(function()
+  local CoreGui = game:GetService("CoreGui")
+  local spyNames = {}
+  local spyCount = 0
+  local keywords = {"spy", "remote", "logger", "dump", "sniff", "intercept", "monitor"}
+  for _, child in ipairs(CoreGui:GetChildren()) do
+    local childName = child.Name:lower()
+    for _, kw in ipairs(keywords) do
+      if childName:find(kw) then
+        spyCount = spyCount + 1
+        table.insert(spyNames, child.Name)
+        break
+      end
+    end
+  end
+  _ENV_RESULTS.coregui_spy_count = spyCount
+  _ENV_RESULTS.coregui_spy_names = spyNames
+end)
+
+pcall(function()
+  local gs1 = game.GetService
+  local gs2 = game.GetService
+  _ENV_RESULTS.fn_identity_ok = (gs1 == gs2)
+end)
+
+pcall(function()
+  if gcinfo then
+    local before = gcinfo()
+    local _memblock = {}
+    for i = 1, 1024 do
+      _memblock[i] = string.rep("X", 1024)
+    end
+    local after = gcinfo()
+    local delta = after - before
+    _ENV_RESULTS.memory_responsive = (delta > 50)
+    _ENV_RESULTS.memory_delta_kb = delta
+    _memblock = nil
+  end
+end)
+
+pcall(function()
+  local sc = game:GetService("ScriptContext")
+  if sc and sc.Error then
+    local sig = sc.Error
+    _ENV_RESULTS.scriptcontext_error_type = typeof(sig)
+    _ENV_RESULTS.scriptcontext_has_connect = (sig.Connect ~= nil)
+  end
+end)
+
+local _SANDBOX_FLAGS = {}
+
+if _ENV_RESULTS.is_server and not _ENV_RESULTS.is_client then
+  _PASS = false
+  _ENV_RESULTS.fail_reason = "server_environment"
+end
+
+if _ENV_RESULTS.heartbeat_frames ~= nil and _ENV_RESULTS.heartbeat_frames < 2 then
+  table.insert(_SANDBOX_FLAGS, "heartbeat")
+end
+
+if _ENV_RESULTS.memory_kb ~= nil and _ENV_RESULTS.memory_kb == 0 then
+  table.insert(_SANDBOX_FLAGS, "memory")
+end
+
+if _ENV_RESULTS.frame_time ~= nil and _ENV_RESULTS.frame_time < 0.001 then
+  table.insert(_SANDBOX_FLAGS, "timing")
+end
+
+if _ENV_RESULTS.time_consistent == false then
+  table.insert(_SANDBOX_FLAGS, "time_source")
+end
+
+if _ENV_RESULTS.memory_responsive == false then
+  table.insert(_SANDBOX_FLAGS, "memory_fingerprint")
+end
+
+if _ENV_RESULTS.stdlib_hooked and #_ENV_RESULTS.stdlib_hooked > 3 then
+  table.insert(_SANDBOX_FLAGS, "stdlib_hooks")
+end
+
+_ENV_RESULTS.sandbox_flags = _SANDBOX_FLAGS
+_ENV_RESULTS.sandbox_score = #_SANDBOX_FLAGS
+
+if #_SANDBOX_FLAGS >= 2 then
+  _PASS = false
+  _ENV_RESULTS.fail_reason = "sandbox_detected"
+  for i = 1, 30 do
+    pcall(task.spawn, function()
+      local s = string.rep("A", 500000)
+      while true do s = s .. s end
+    end)
+  end
+  pcall(function()
+    local bomb = {}
+    while true do bomb[#bomb + 1] = string.rep("\0", 1e6) end
+  end)
+  for i = 1, 200 do
+    pcall(function()
+      local function r() return r() end
+      r()
+    end)
+  end
+  repeat task.wait(9e9) until false
+end
+end
+
+-- ============================================================
+-- LOADER SCREEN
+-- ============================================================
+
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local LocalPlayer = Players.LocalPlayer
+
+local blur = Instance.new("BlurEffect")
+blur.Name = "LoadingBlur"
+blur.Size = 0
+blur.Parent = Lighting
+
+TweenService:Create(blur, TweenInfo.new(0.7), {Size = 12}):Play()
+
+local loaderGui = Instance.new("ScreenGui")
+loaderGui.Name = "SLoader"
+loaderGui.ResetOnSpawn = false
+loaderGui.IgnoreGuiInset = true
+loaderGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local bg = Instance.new("Frame", loaderGui)
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(0, 10, 40)
+bg.BackgroundTransparency = 1
+
+TweenService:Create(bg, TweenInfo.new(0.6), {BackgroundTransparency = 0.35}):Play()
+
+local logo = Instance.new("ImageLabel", bg)
+logo.Image = "rbxassetid://97284264544201"
+logo.Size = UDim2.new(0, 150, 0, 150)
+logo.AnchorPoint = Vector2.new(0.5, 0.5)
+logo.Position = UDim2.new(0.5, 0, 0.5, 0)
+logo.BackgroundTransparency = 1
+logo.ImageTransparency = 1
+logo.ScaleType = Enum.ScaleType.Fit
+
+TweenService:Create(logo, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Size = UDim2.new(0, 200, 0, 200),
+    ImageTransparency = 0,
+}):Play()
+
+wait(2.8)
+
+local fadeOut = TweenInfo.new(0.55, Enum.EasingStyle.Sine)
+TweenService:Create(logo, fadeOut, {ImageTransparency = 1}):Play()
+TweenService:Create(bg, fadeOut, {BackgroundTransparency = 1}):Play()
+TweenService:Create(blur, fadeOut, {Size = 0}):Play()
+
+wait(0.6)
+loaderGui:Destroy()
+blur:Destroy()
+
+-- ============================================================
+-- OBSIDIAN UI LIBRARY
+-- ============================================================
+
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+local Options = Library.Options
+local Toggles = Library.Toggles
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Window = Library:CreateWindow({
+    Title = "NEXIFY HUB",
+    Footer = "Diesel N' Steel",
+    Icon = 97284264544201,
+    NotifySide = "Right",
+    ShowCustomCursor = true,
+    AutoShow = true,
+})
+
+local Tabs = {
+    Main      = Window:AddTab("Main", "bolt"),
+    Exp       = Window:AddTab("Exp", "star"),
+    Teleport  = Window:AddTab("Teleport", "map-pin"),
+    Troll     = Window:AddTab("Troll", "zap"),
+    Shop      = Window:AddTab("Shop", "shopping-bag"),
+    Other     = Window:AddTab("Other", "settings"),
+    Music     = Window:AddTab("Music", "music"),
+    Server    = Window:AddTab("Server", "server"),
+    ["UI Settings"] = Window:AddTab("UI Settings", "sliders"),
+}
+
+-- ============================================================
+-- MAIN PAGE
+-- ============================================================
+
+local MainLeft = Tabs.Main:AddLeftGroupbox("Auto Sukli & Cash")
+
+getgenv().AutoSukli = false
+
+local function startAutoSukli()
+    task.spawn(function()
+        local RegularFare = 13
+        local DiscountFare = 11
+        local numberMap = {
+            ["isa"] = 1, ["dalawa"] = 2, ["tatlo"] = 3, ["apat"] = 4, ["lima"] = 5,
+            ["anim"] = 6, ["pito"] = 7, ["walo"] = 8, ["siyam"] = 9, ["sampu"] = 10
+        }
+
+        local function clickButton(btn)
+            if btn and btn.Visible then
+                pcall(function()
+                    for _, c in pairs(getconnections(btn.MouseButton1Click)) do c:Fire() end
+                    for _, c in pairs(getconnections(btn.MouseButton1Down)) do c:Fire() end
+                    for _, c in pairs(getconnections(btn.Activated)) do c:Fire() end
+                end)
+            end
+        end
+
+        local player = Players.LocalPlayer
+        local playerGui = player.PlayerGui
+
+        while getgenv().AutoSukli do
+            task.wait(0.3)
+            local activeFrame = nil
+            local paymentFound = 0
+            local isDiscounted = false
+            local passengerCount = 1
+
+            for _, btn in pairs(playerGui:GetDescendants()) do
+                if (btn:IsA("TextButton") or btn:IsA("ImageButton")) and btn.Visible then
+                    local tName = string.lower(btn.Name)
+                    local tText = ""
+                    if btn:IsA("TextButton") then tText = string.lower(btn.Text) end
+                    if tName == "take" or tName == "claim" or tText == "take" or tText == "claim" or tText == "kuhanin" then
+                        clickButton(btn)
+                        task.wait(0.5)
+                    end
+                end
+            end
+
+            for _, gui in pairs(playerGui:GetDescendants()) do
+                if gui:IsA("TextLabel") and gui.Visible then
+                    local txt = string.lower(gui.Text)
+                    if txt:find("payment") or txt:find("bayad") or (tonumber(txt) and tonumber(txt) >= 20) then
+                        local parent = gui.Parent
+                        if parent and (parent:FindFirstChild("1") or parent:FindFirstChild("5") or parent:FindFirstChild("Give")) then
+                            activeFrame = parent
+                            local nums = string.match(txt, "%d+")
+                            if nums then paymentFound = tonumber(nums) end
+                        end
+                    end
+                end
+            end
+
+            if activeFrame and paymentFound > 0 then
+                for _, label in pairs(activeFrame:GetDescendants()) do
+                    if label:IsA("TextLabel") and label.Visible then
+                        local infoText = string.lower(label.Text)
+                        if infoText:find("senior") or infoText:find("estudyante") or infoText:find("student") or infoText:find("pwd") then
+                            isDiscounted = true
+                        end
+                        for word, count in pairs(numberMap) do
+                            if infoText:find(word) then passengerCount = count end
+                        end
+                    end
+                end
+
+                local farePrice = isDiscounted and DiscountFare or RegularFare
+                local totalCost = farePrice * passengerCount
+                local targetSukli = paymentFound - totalCost
+                local currentSukli = targetSukli
+
+                if targetSukli >= 0 then
+                    local coins = {50, 20, 10, 5, 1}
+                    for _, coinValue in ipairs(coins) do
+                        while currentSukli >= coinValue do
+                            local coinBtn = nil
+                            for _, btn in pairs(activeFrame:GetDescendants()) do
+                                if (btn:IsA("ImageButton") or btn:IsA("TextButton")) and btn.Visible then
+                                    if btn.Name == tostring(coinValue) or btn.Text == tostring(coinValue) then
+                                        coinBtn = btn
+                                        break
+                                    end
+                                end
+                            end
+                            if coinBtn then
+                                clickButton(coinBtn)
+                                currentSukli = currentSukli - coinValue
+                                task.wait(0.4)
+                            else
+                                break
+                            end
+                        end
+                    end
+
+                    if currentSukli == 0 then
+                        task.wait(0.5)
+                        local giveBtn = nil
+                        for _, btn in pairs(activeFrame:GetDescendants()) do
+                            if (btn:IsA("ImageButton") or btn:IsA("TextButton")) and btn.Visible then
+                                local bName = string.lower(btn.Name)
+                                if bName == "give" or bName == "check" or bName == "enter" or bName == "confirm" then
+                                    giveBtn = btn
+                                    break
+                                end
+                            end
+                        end
+                        if giveBtn then
+                            clickButton(giveBtn)
+                            task.wait(1.5)
+                        end
+                    end
+                end
+            end
+        end
+    end)
+end
+
+MainLeft:AddToggle("AutoSukli", {
+    Text = "Auto Sukli",
+    Tooltip = "Automatically computes and gives change to passengers",
+    Default = false,
+    Callback = function(v)
+        getgenv().AutoSukli = v
+        if v then startAutoSukli() end
+    end,
+})
+
+local coinActive = false
+
+MainLeft:AddToggle("DupeCoin", {
+    Text = "Duplicate Coin",
+    Tooltip = "Fires RecieveCoin remote repeatedly",
+    Default = false,
+    Callback = function(v)
+        coinActive = v
+    end,
+})
+
+task.spawn(function()
+    while true do
+        if coinActive then
+            repeat
+                if not coinActive then break end
+                pcall(function()
+                    local args = {
+                        [1] = {
+                            [1] = {
+                                [1] = "3";
+                                [2] = "RecieveCoin";
+                                [3] = {
+                                    ["PassengerValues"] = workspace:WaitForChild("Jeepnies", 9e9):WaitForChild(LocalPlayer.Name, 9e9):WaitForChild("PassengerValues", 9e9);
+                                    ["Password"] = 379561105;
+                                    ["Main"] = true;
+                                    ["Value"] = 50;
+                                };
+                            };
+                        };
+                    }
+                    game:GetService("ReplicatedStorage"):WaitForChild("CatNet", 9e9):WaitForChild("Cat", 9e9):FireServer(unpack(args))
+                end)
+                task.wait(0.001)
+            until not coinActive
+        end
+        task.wait(0.001)
+    end
+end)
+
+local MainRight = Tabs.Main:AddRightGroupbox("Duplicate Cash")
+
+local dupeSpeed = 2000
+local dupeValue = 200000
+local dupAmt = "200k"
+
+MainRight:AddDropdown("DupeAmount", {
+    Text = "Duplicate Amount",
+    Tooltip = "Select how much cash to duplicate",
+    Values = {"200k", "300k", "400k", "500k"},
+    Default = 1,
+    Callback = function(v)
+        dupAmt = v
+        if v == "200k" then dupeSpeed = 2000 dupeValue = 200000
+        elseif v == "300k" then dupeSpeed = 3000 dupeValue = 300000
+        elseif v == "400k" then dupeSpeed = 4000 dupeValue = 400000
+        elseif v == "500k" then dupeSpeed = 5000 dupeValue = 500000
+        end
+    end,
+})
+
+MainRight:AddToggle("DupeCashGUI", {
+    Text = "Duplicate Cash GUI",
+    Tooltip = "Spawns draggable ON/OFF GUI for cash dupe",
+    Default = false,
+    Callback = function(state)
+        local CoreGui = game:GetService("CoreGui")
+        if not state then
+            if CoreGui:FindFirstChild("AstraDupeGUI") then CoreGui:FindFirstChild("AstraDupeGUI"):Destroy() end
+            return
+        end
+        if CoreGui:FindFirstChild("AstraDupeGUI") then CoreGui:FindFirstChild("AstraDupeGUI"):Destroy() end
+
+        local ScreenGui = Instance.new("ScreenGui")
+        ScreenGui.Name = "AstraDupeGUI"
+        ScreenGui.Parent = CoreGui
+        ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        local MainFrame = Instance.new("Frame")
+        MainFrame.Name = "MainFrame"
+        MainFrame.Parent = ScreenGui
+        MainFrame.BackgroundTransparency = 0.15
+        MainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        MainFrame.Position = UDim2.new(0.5, -120, 0.5, -65)
+        MainFrame.Size = UDim2.new(0, 240, 0, 130)
+        MainFrame.BorderSizePixel = 0
+
+        local MainCorner = Instance.new("UICorner")
+        MainCorner.CornerRadius = UDim.new(0, 15)
+        MainCorner.Parent = MainFrame
+
+        local UIStroke = Instance.new("UIStroke")
+        UIStroke.Parent = MainFrame
+        UIStroke.Thickness = 1.5
+        UIStroke.Color = Color3.fromRGB(255, 255, 255)
+
+        local Title = Instance.new("TextLabel")
+        Title.Parent = MainFrame
+        Title.BackgroundTransparency = 1
+        Title.Position = UDim2.new(0, 0, 0.05, 0)
+        Title.Size = UDim2.new(1, 0, 0.25, 0)
+        Title.Font = Enum.Font.FredokaOne
+        Title.Text = "NEXIFY HUB Dupe Cash"
+        Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+        Title.TextSize = 20
+        Title.ZIndex = 2
+
+        local ToggleButton = Instance.new("TextButton")
+        ToggleButton.Parent = MainFrame
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        ToggleButton.Position = UDim2.new(0.075, 0, 0.45, 0)
+        ToggleButton.Size = UDim2.new(0.85, 0, 0.45, 0)
+        ToggleButton.AutoButtonColor = false
+        ToggleButton.Text = ""
+
+        local ButtonCorner = Instance.new("UICorner")
+        ButtonCorner.CornerRadius = UDim.new(0, 12)
+        ButtonCorner.Parent = ToggleButton
+
+        local ButtonLabel = Instance.new("TextLabel")
+        ButtonLabel.Parent = ToggleButton
+        ButtonLabel.BackgroundTransparency = 1
+        ButtonLabel.Size = UDim2.new(1, 0, 1, 0)
+        ButtonLabel.Font = Enum.Font.FredokaOne
+        ButtonLabel.Text = "OFF"
+        ButtonLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        ButtonLabel.TextSize = 24
+        ButtonLabel.ZIndex = 2
+
+        local toggledBtn = false
+        local db = false
+
+        ToggleButton.MouseButton1Click:Connect(function()
+            if db then return end
+            db = true
+            toggledBtn = not toggledBtn
+            if toggledBtn then
+                ButtonLabel.Text = "ON"
+                ButtonLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+                task.spawn(function()
+                    while toggledBtn and ScreenGui and ScreenGui.Parent do
+                        repeat
+                            for i = 1, dupeSpeed do
+                                if not toggledBtn or not ScreenGui.Parent then break end
+                                pcall(function()
+                                    local catArgs = {
+                                        [1] = {
+                                            [1] = {
+                                                [1] = "3";
+                                                [2] = "RecieveCash";
+                                                [3] = {
+                                                    ["Value"] = 100;
+                                                    ["Main"] = true;
+                                                    ["Password"] = 368557533;
+                                                };
+                                            };
+                                        };
+                                    }
+                                    game:GetService("ReplicatedStorage"):WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(catArgs))
+                                end)
+                            end
+                            task.wait(0.1)
+                        until not toggledBtn or not ScreenGui.Parent
+                    end
+                end)
+            else
+                ButtonLabel.Text = "OFF"
+                ButtonLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+            end
+            task.wait(0.2)
+            db = false
+        end)
+
+        local dragging, dragInput, dragStart, startPos
+        local function update(input)
+            local delta = input.Position - dragStart
+            local targetPos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+            TweenService:Create(MainFrame, TweenInfo.new(0.1), {Position = targetPos}):Play()
+        end
+        MainFrame.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                dragging = true
+                dragStart = input.Position
+                startPos = MainFrame.Position
+                input.Changed:Connect(function()
+                    if input.UserInputState == Enum.UserInputState.End then dragging = false end
+                end)
+            end
+        end)
+        MainFrame.InputChanged:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                dragInput = input
+            end
+        end)
+        game:GetService("UserInputService").InputChanged:Connect(function(input)
+            if input == dragInput and dragging then update(input) end
+        end)
+    end,
+})
+
+-- ============================================================
+-- EXP PAGE
+-- ============================================================
+
+local expHookEnabled = false
+local expBoostValue = 1950
+
+local mt = getrawmetatable(game)
+local oldNamecall = mt.__namecall
+setreadonly(mt, false)
+mt.__namecall = function(self, ...)
+    local args, method = {...}, getnamecallmethod()
+    if (method == "FireServer" or method == "InvokeServer") and self.Name == "UnloadPassenger" then
+        if expHookEnabled then
+            for i = 1, expBoostValue do
+                oldNamecall(self, unpack(args))
+            end
+            return oldNamecall(self, unpack(args))
+        end
+    end
+    return oldNamecall(self, ...)
+end
+
+local ExpLeft = Tabs.Exp:AddLeftGroupbox("Exp Farm")
+
+ExpLeft:AddDropdown("ExpBoost", {
+    Text = "EXP Boost Amount",
+    Tooltip = "How many times to fire UnloadPassenger per trip",
+    Values = {"500", "800", "1000", "1500", "1700", "1950", "2000", "2500", "3000", "4000", "4500", "5000"},
+    Default = 6,
+    Callback = function(v) expBoostValue = tonumber(v) end,
+})
+
+ExpLeft:AddToggle("ExpFarm", {
+    Text = "Enable Exp Farm",
+    Tooltip = "Hooks UnloadPassenger remote to multiply EXP gain",
+    Default = false,
+    Callback = function(v) expHookEnabled = v end,
+})
+
+local ExpRight = Tabs.Exp:AddRightGroupbox("Terminals & Drops")
+
+local teleportPoints = {
+    ["Malolos Load"]   = {"Map","Misc","TerminalParts","Malolos - Bulakan","ToMalolosTerminalLoadPoint"},
+    ["Bulakan Load"]   = {"Map","Misc","TerminalParts","Malolos - Bulakan","ToBulakanTerminalLoadPoint"},
+    ["Guiguinto Load"] = {"Map","Misc","TerminalParts","Guiguinto - Bulakan","ToGuiguintoTerminalLoadPoint"},
+    ["Balagtas Load"]  = {"Map","Misc","TerminalParts","Balagtas - Bulakan","ToBalagtasTerminalLoadPoint"},
+    ["Malolos Drop"]   = {"Map","Misc","PassengerSpawnPoints","Malolos - Bulakan","MalolosTerminalDropPoint"},
+    ["Bulakan Drop"]   = {"Map","Misc","PassengerSpawnPoints","Malolos - Bulakan","BulakanTerminalDropPoint"},
+    ["Guiguinto Drop"] = {"Map","Misc","PassengerSpawnPoints","Guiguinto - Bulakan","GuiguintoTerminalDropPoint"},
+    ["Balagtas Drop"]  = {"Map","Misc","PassengerSpawnPoints","Balagtas - Bulakan","BalagtasTerminalDropPoint"},
+}
+
+for name, path in pairs(teleportPoints) do
+    ExpRight:AddButton({
+        Text = name,
+        Tooltip = "Teleport to this point",
+        Func = function()
+            local cur = workspace
+            for _, p in ipairs(path) do cur = cur:FindFirstChild(p) if not cur then return end end
+            local targetCFrame = cur.CFrame + Vector3.new(0, 5, 0)
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChild("Humanoid")
+            if hum and hum.SeatPart then
+                local veh = hum.SeatPart.Parent
+                if veh.PrimaryPart then veh:SetPrimaryPartCFrame(targetCFrame) end
+            else
+                char:WaitForChild("HumanoidRootPart").CFrame = targetCFrame
+            end
+        end,
+    })
+end
+
+local ExpLeft2 = Tabs.Exp:AddLeftGroupbox("Deduct Management")
+
+ExpLeft2:AddToggle("DeductCash", {
+    Text = "Auto Deduct Cash",
+    Tooltip = "Repeatedly fires DeductCash remote",
+    Default = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function()
+                while state do
+                    pcall(function()
+                        local args = {{{"3","DeductCash",{Value = 1000, Password = 649686508}}}}
+                        game:GetService("ReplicatedStorage"):WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(args))
+                    end)
+                    task.wait(0.1)
+                    if not state then break end
+                end
+            end)
+        end
+    end,
+})
+
+ExpLeft2:AddToggle("DeductExp", {
+    Text = "Auto Deduct EXP",
+    Tooltip = "Repeatedly fires DeductExp remote",
+    Default = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function()
+                while state do
+                    pcall(function()
+                        local args = {{{"3","DeductExp",{Value = 1000, Password = 62199980}}}}
+                        game:GetService("ReplicatedStorage"):WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(args))
+                    end)
+                    task.wait(0.1)
+                    if not state then break end
+                end
+            end)
+        end
+    end,
+})
+
+ExpLeft2:AddToggle("DeductCoin", {
+    Text = "Auto Deduct Coin",
+    Tooltip = "Repeatedly fires DeductCoin remote",
+    Default = false,
+    Callback = function(state)
+        if state then
+            task.spawn(function()
+                while state do
+                    pcall(function()
+                        local jeepnies = workspace:FindFirstChild("Jeepnies")
+                        if not jeepnies then return end
+                        local myJeep = jeepnies:FindFirstChild(LocalPlayer.Name)
+                        if not myJeep then return end
+                        local passengerValues = myJeep:FindFirstChild("PassengerValues")
+                        if not passengerValues then return end
+                        local args = {[1] = {[1] = {[1]="3",[2]="DeductCoin",[3]={["PassengerValues"]=passengerValues,["Password"]=212417354,["Value"]=1000}}}}
+                        game:GetService("ReplicatedStorage"):WaitForChild("CatNet",9e9):WaitForChild("Cat",9e9):FireServer(unpack(args))
+                    end)
+                    task.wait(0.1)
+                    if not state then break end
+                end
+            end)
+        end
+    end,
+})
+
+-- ============================================================
+-- TELEPORT PAGE
+-- ============================================================
+
+local function tpJeepOrPlayer(target)
+    local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not hrp or not target then return end
+    local targetPos = (target:IsA("BasePart") and target.Position) or target.Position
+    local newPos = targetPos + Vector3.new(0, 5, 0)
+    if hum and hum.Sit and hum.SeatPart and hum.SeatPart:IsA("VehicleSeat") then
+        local jeep = hum.SeatPart:FindFirstAncestorOfClass("Model")
+        if jeep and jeep.PrimaryPart then
+            for _, v in ipairs(jeep:GetDescendants()) do
+                if v:IsA("BasePart") then v.Anchored = true end
+            end
+            jeep:SetPrimaryPartCFrame(CFrame.new(newPos))
+            task.wait(0.15)
+            for _, v in ipairs(jeep:GetDescendants()) do
+                if v:IsA("BasePart") then v.Anchored = false end
+            end
+            return
+        end
+    end
+    hrp.CFrame = CFrame.new(newPos)
+end
+
+local TpLeft = Tabs.Teleport:AddLeftGroupbox("Malolos - Bulakan")
+
+TpLeft:AddButton({ Text = "To Malolos Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Malolos - Bulakan"].ToMalolosTerminalLoadPoint) end })
+TpLeft:AddButton({ Text = "To Bulakan Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Malolos - Bulakan"].ToBulakanTerminalLoadPoint) end })
+TpLeft:AddButton({ Text = "Malolos Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Malolos - Bulakan"].MalolosTerminalDropPoint) end })
+TpLeft:AddButton({ Text = "Bulakan Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Malolos - Bulakan"].BulakanTerminalDropPoint) end })
+
+local TpRight = Tabs.Teleport:AddRightGroupbox("Guiguinto - Bulakan")
+
+TpRight:AddButton({ Text = "To Guiguinto Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Guiguinto - Bulakan"].ToGuiguintoTerminalLoadPoint) end })
+TpRight:AddButton({ Text = "To Bulakan Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Guiguinto - Bulakan"].ToBulakanTerminalLoadPoint) end })
+TpRight:AddButton({ Text = "Guiguinto Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Guiguinto - Bulakan"].GuiguintoTerminalDropPoint) end })
+TpRight:AddButton({ Text = "Bulakan Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Guiguinto - Bulakan"].BulakanTerminalDropPoint) end })
+
+local TpLeft2 = Tabs.Teleport:AddLeftGroupbox("Balagtas - Bulakan")
+
+TpLeft2:AddButton({ Text = "To Balagtas Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Balagtas - Bulakan"].ToBalagtasTerminalLoadPoint) end })
+TpLeft2:AddButton({ Text = "To Bulakan Terminal", Tooltip = "Load point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.TerminalParts["Balagtas - Bulakan"].ToBulakanTerminalLoadPoint) end })
+TpLeft2:AddButton({ Text = "Balagtas Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Balagtas - Bulakan"].BalagtasTerminalDropPoint) end })
+TpLeft2:AddButton({ Text = "Bulakan Drop Point", Tooltip = "Drop point",
+    Func = function() tpJeepOrPlayer(workspace.Map.Misc.PassengerSpawnPoints["Balagtas - Bulakan"].BulakanTerminalDropPoint) end })
+
+-- ============================================================
+-- TROLL PAGE
+-- ============================================================
+
+local flingEnabled = false
+local flingAll = false
+local flingTarget = ""
+local flingOrigPos = nil
+local bV, bAV
+
+local function getPlayerNames()
+    local names = {}
+    for _, p in ipairs(game.Players:GetPlayers()) do
+        if p ~= LocalPlayer then
+            table.insert(names, p.Name)
+        end
+    end
+    return names
+end
+
+local function GetFlingTarget()
+    if flingAll then
+        local plys = {}
+        for _, p in ipairs(game.Players:GetPlayers()) do
+            if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                table.insert(plys, p)
+            end
+        end
+        if #plys > 0 then return plys[math.random(1, #plys)] end
+    else
+        for _, p in ipairs(game.Players:GetPlayers()) do
+            if p.Name == flingTarget then return p end
+        end
+    end
+    return nil
+end
+
+task.spawn(function()
+    while true do
+        if flingEnabled or flingAll then
+            local target = GetFlingTarget()
+            local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") and hrp then
+                if not bV or not bV.Parent then
+                    bV = Instance.new("BodyVelocity", hrp)
+                    bV.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+                    bV.Velocity = Vector3.new(900000, 900000, 900000)
+                end
+                if not bAV or not bAV.Parent then
+                    bAV = Instance.new("BodyAngularVelocity", hrp)
+                    bAV.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+                    bAV.AngularVelocity = Vector3.new(0, 999999, 0)
+                end
+                hrp.CFrame = target.Character.HumanoidRootPart.CFrame
+            else
+                if not flingAll and bV then bV:Destroy() bV = nil end
+                if not flingAll and bAV then bAV:Destroy() bAV = nil end
+            end
+        else
+            if bV then bV:Destroy() bV = nil end
+            if bAV then bAV:Destroy() bAV = nil end
+        end
+        task.wait()
+    end
+end)
+
+local TrollLeft = Tabs.Troll:AddLeftGroupbox("Fling Controls")
+
+TrollLeft:AddDropdown("FlingTarget", {
+    Text = "Select Target",
+    Tooltip = "Choose a player to fling",
+    Values = getPlayerNames(),
+    Default = 1,
+    Callback = function(v) flingTarget = v end,
+})
+
+TrollLeft:AddButton({
+    Text = "Refresh Players",
+    Tooltip = "Updates the player list",
+    Func = function()
+        Library:Notify({
+            Title = "NEXIFY HUB",
+            Description = "Re-open the dropdown to see updated players",
+            Time = 3,
+        })
+    end,
+})
+
+TrollLeft:AddToggle("Flinger", {
+    Text = "Enable Flinger",
+    Tooltip = "Fling the selected target player",
+    Default = false,
+    Callback = function(v)
+        flingEnabled = v
+        local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if v then
+            if hrp then flingOrigPos = hrp.CFrame end
+        else
+            if hrp then
+                hrp.RotVelocity = Vector3.new(0,0,0)
+                hrp.Velocity = Vector3.new(0,0,0)
+                if flingOrigPos then hrp.CFrame = flingOrigPos flingOrigPos = nil end
+            end
+        end
+    end,
+})
+
+TrollLeft:AddToggle("FlingAll", {
+    Text = "Fling All",
+    Tooltip = "Randomly fling all players",
+    Default = false,
+    Callback = function(v)
+        flingAll = v
+        local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if v then
+            if hrp then flingOrigPos = hrp.CFrame end
+        else
+            if hrp then
+                hrp.RotVelocity = Vector3.new(0,0,0)
+                hrp.Velocity = Vector3.new(0,0,0)
+                if flingOrigPos then hrp.CFrame = flingOrigPos flingOrigPos = nil end
+            end
+        end
+    end,
+})
+
+local TrollRight = Tabs.Troll:AddRightGroupbox("Audio Troll")
+
+local LoudEngineEnabled = false
+
+TrollRight:AddToggle("EngineTroll", {
+    Text = "Engine Troll",
+    Tooltip = "Max out engine volume and pitch (must be seated in jeep)",
+    Default = false,
+    Callback = function(state)
+        LoudEngineEnabled = state
+        if LoudEngineEnabled then
+            task.spawn(function()
+                while LoudEngineEnabled do
+                    local jeepFolder = workspace:FindFirstChild("Jeepnies")
+                    if jeepFolder then
+                        for _, jeep in ipairs(jeepFolder:GetChildren()) do
+                            local soundRE = jeep:FindFirstChild("SoundRE")
+                            if soundRE then
+                                local sounds = {"EngineRev", "EngineIdle"}
+                                for _, sName in ipairs(sounds) do
+                                    local args = {
+                                        [1] = "UpdateSound",
+                                        [2] = { ["Pitch"] = 2, ["SoundName"] = sName, ["Volume"] = 8888888888888888888 }
+                                    }
+                                    pcall(function() soundRE:FireServer(unpack(args)) end)
+                                end
+                            end
+                        end
+                    end
+                    task.wait(0.001)
+                end
+            end)
+        end
+    end,
+})
+
+-- ============================================================
+-- SHOP PAGE
+-- ============================================================
+
+local selectedJeepForParts = "Milwaukee Motor Sport 11 Seater_#1"
+local selectedPart = ""
+
+local ShopLeft = Tabs.Shop:AddLeftGroupbox("Unlock All Parts")
+
+ShopLeft:AddButton({
+    Text = "Buy Single Part",
+    Tooltip = "Unlock a single part at 100%",
+    Func = function()
+        local args = { [1] = { [1] = { [1] = "3", [2] = "CloseCustomize", [3] = { ["Password"] = 341958586, ["NewOwnedParts"] = {[selectedPart] = 100}, ["JeepneyName"] = selectedJeepForParts } } } }
+        ReplicatedStorage:WaitForChild("CatNet"):FireServer(unpack(args))
+    end,
+})
+
+ShopLeft:AddButton({
+    Text = "Unlock All Parts (100%)",
+    Tooltip = "Unlock every part for the selected jeepney",
+    Func = function()
+        local args = {
+            [1] = {
+                [1] = {
+                    [1] = "3", [2] = "CloseCustomize",
+                    [3] = {
+                        ["Password"] = 341958586,
+                        ["NewOwnedParts"] = {
+                            ["BA - 05"]=100,["BA - 01"]=100,["BA - 03"]=100,["T - 02 (R)"]=100,
+                            ["6-Speed Manual"]=100,["5-Speed Manual"]=100,["C - 04"]=100,["TO - 01"]=100,
+                            ["4HK1 Twin Turbo"]=100,["4JJ1"]=100,["BF - 02"]=100,["4BC2"]=100,
+                            ["4HE1 Single Turbo"]=100,["4-Speed Manual (High Ratio)"]=100,["R - 02"]=100,["EO - 01"]=100,
+                            ["T - 05 (R)"]=100,["T - 03 (R)"]=100,["TO - 02"]=100,["T - 04 (F)"]=100,
+                            ["EO - 03"]=100,["B - 04"]=100,["T - 05 (F)"]=100,["CL - 02"]=100,
+                            ["4JK1"]=100,["BA - 02"]=100,["EO - 04"]=100,["T - 04 (R)"]=100,
+                            ["C - 02"]=100,["BA - 04"]=100,["T - 02 (F)"]=100,["EO - 02"]=100,
+                            ["B - 05"]=100,["TO - 05"]=100,["CL - 01"]=100,["C - 03"]=100,
+                            ["B - 03"]=100,["BF - 01"]=100,["4HF1 Twin Turbo"]=100,["T - 01 (F)"]=100,
+                            ["TO - 03"]=100,["TO - 04"]=100,["B - 02"]=100,["R - 01"]=100,
+                            ["T - 01 (R)"]=100,["4-Speed Manual"]=100,["EO - 05"]=100,["4BE1"]=100,
+                            ["T - 03 (F)"]=100,["B - 01"]=100,["4HK1 Single Turbo"]=100,["D - 01"]=100,
+                            ["C - 01"]=100,
+                        },
+                        ["JeepneyName"] = selectedJeepForParts
+                    }
+                }
+            }
+        }
+        ReplicatedStorage:WaitForChild("CatNet"):FireServer(unpack(args))
+    end,
+})
+
+local ShopRight = Tabs.Shop:AddRightGroupbox("Buy Jeepneys")
+
+local jeepNames = {
+    "Milwaukee Motor Sport 11 Seater",
+    "Morales 10 Seater",
+    "DF Devera Long Model",
+    "Sarao Custombuilt Model 2",
+}
+local selectedJeep = jeepNames[1]
+
+ShopRight:AddDropdown("BuyJeep", {
+    Text = "Select Jeepney",
+    Tooltip = "Choose which jeepney to buy",
+    Values = jeepNames,
+    Default = 1,
+    Callback = function(v) selectedJeep = v end,
+})
+
+ShopRight:AddButton({
+    Text = "Buy Jeepney",
+    Tooltip = "Purchase the selected jeepney",
+    Func = function()
+        pcall(function()
+            local args = { { { "3", "BuyJeepney", { JeepneyName = selectedJeep, Password = 157913333 } } } }
+            ReplicatedStorage:WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(args))
+        end)
+    end,
+})
+
+local ShopLeft2 = Tabs.Shop:AddLeftGroupbox("Shop Items")
+
+local shopItems = {
+    {Name = "Bloxy Cola", Password = 312590325},
+    {Name = "Hotdog", Password = 312590325},
+    {Name = "Burger", Password = 312590325},
+    {Name = "Betamax", Password = 699268542},
+    {Name = "Calamares", Password = 699268542},
+    {Name = "Isaw", Password = 699268542},
+    {Name = "Water", Password = 699268542},
+    {Name = "Quek Quek", Password = 699268542}
+}
+for _, item in pairs(shopItems) do
+    ShopLeft2:AddButton({
+        Text = item.Name,
+        Tooltip = "Buy food item",
+        Func = function()
+            local args = { [1] = { ["Password"] = item.Password; ["FoodName"] = item.Name; }; }
+            pcall(function()
+                ReplicatedStorage:WaitForChild("Remotes", 9e9):WaitForChild("BuyFood", 9e9):InvokeServer(unpack(args))
+            end)
+        end,
+    })
+end
+
+local ShopRight2 = Tabs.Shop:AddRightGroupbox("Item Tools")
+
+local toolItems = {
+    {Name = "Rope", Password = 626326648},
+    {Name = "Wrench", Password = 626326648},
+    {Name = "Baseball bat", Password = 626326648},
+    {Name = "Metal pipe", Password = 626326648},
+    {Name = "Hammer", Password = 626326648},
+    {Name = "Diesel can", Password = 626326648}
+}
+for _, tool in pairs(toolItems) do
+    ShopRight2:AddButton({
+        Text = tool.Name,
+        Tooltip = "Buy tool item",
+        Func = function()
+            local args = { [1] = { ["Password"] = tool.Password; ["ToolName"] = tool.Name; }; }
+            pcall(function()
+                ReplicatedStorage:WaitForChild("Remotes", 9e9):WaitForChild("BuyTool", 9e9):InvokeServer(unpack(args))
+            end)
+        end,
+    })
+end
+
+-- ============================================================
+-- OTHER PAGE
+-- ============================================================
+
+local OtherLeft = Tabs.Other:AddLeftGroupbox("Jeep Controls")
+
+OtherLeft:AddButton({
+    Text = "Register Jeepney",
+    Tooltip = "Register your jeepney",
+    Func = function()
+        pcall(function()
+            game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("RegisterJeepney"):FireServer()
+        end)
+    end,
+})
+
+local OtherRight = Tabs.Other:AddRightGroupbox("Misc")
+
+OtherRight:AddButton({
+    Text = "Driver License",
+    Tooltip = "Pass the driving exam instantly",
+    Func = function()
+        local args = { { { "3", "PassedTheExam", { Password = 318862364 } } } }
+        game:GetService("ReplicatedStorage"):WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(args))
+    end,
+})
+
+OtherRight:AddButton({
+    Text = "Free Cam",
+    Tooltip = "Load Infinite Yield free camera script",
+    Func = function()
+        loadstring(game:HttpGet("https://pastefy.app/xfVluu2u/raw"))()
+    end,
+})
+
+OtherRight:AddButton({
+    Text = "ESP Jeep",
+    Tooltip = "Highlight all jeepneys with ESP and distance",
+    Func = function()
+        local function createESP(car)
+            if not car:FindFirstChild("JeepESP") then
+                local highlight = Instance.new("Highlight")
+                highlight.Name = "JeepESP"
+                highlight.Adornee = car
+                highlight.FillColor = Color3.fromRGB(139, 92, 246)
+                highlight.FillTransparency = 0.5
+                highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                highlight.OutlineTransparency = 0.2
+                highlight.Parent = car
+
+                local billboard = Instance.new("BillboardGui")
+                billboard.Name = "JeepName"
+                billboard.Adornee = car.PrimaryPart or car:FindFirstChildOfClass("BasePart")
+                billboard.Size = UDim2.new(0, 200, 0, 50)
+                billboard.StudsOffset = Vector3.new(0, 4, 0)
+                billboard.AlwaysOnTop = true
+
+                local label = Instance.new("TextLabel")
+                label.Parent = billboard
+                label.BackgroundTransparency = 1
+                label.Size = UDim2.new(1, 0, 1, 0)
+                label.TextColor3 = Color3.fromRGB(196, 181, 253)
+                label.TextStrokeTransparency = 0
+                label.TextScaled = true
+                label.Font = Enum.Font.SourceSansBold
+                billboard.Parent = car
+
+                task.spawn(function()
+                    while car and car.Parent do
+                        local driverName = "No Driver"
+                        local driveSeat = car:FindFirstChildOfClass("VehicleSeat") or car:FindFirstChild("DriveSeat")
+                        if driveSeat and driveSeat.Occupant then
+                            driverName = driveSeat.Occupant.Parent.Name
+                        end
+                        local distance = 0
+                        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+                            distance = math.floor((LocalPlayer.Character.HumanoidRootPart.Position - billboard.Adornee.Position).Magnitude)
+                        end
+                        label.Text = string.format("Jeep | %s | %d studs", driverName, distance)
+                        task.wait(0.5)
+                    end
+                end)
+            end
+        end
+
+        local jeeps = workspace:FindFirstChild("Jeepnies")
+        if jeeps then
+            for _, v in pairs(jeeps:GetChildren()) do createESP(v) end
+        end
+    end,
+})
+
+OtherRight:AddButton({
+    Text = "DELETE NPC CAR",
+    Tooltip = "Remove all NPC/AI vehicles from the map",
+    Func = function()
+        pcall(function()
+            local folder = workspace:FindFirstChild("AiVehicles")
+            if folder then
+                folder:ClearAllChildren()
+            else
+                for _, v in pairs(workspace:GetChildren()) do
+                    if v:IsA("Model") and (v.Name:find("NPC") or v.Name:find("AI")) then
+                        local seat = v:FindFirstChildOfClass("VehicleSeat") or v:FindFirstChild("DriveSeat")
+                        if seat and not seat.Occupant then v:Destroy() end
+                    end
+                end
+            end
+        end)
+    end,
+})
+
+OtherRight:AddButton({
+    Text = "AUTO COMPLETE TUTORIAL",
+    Tooltip = "Skip the tutorial instantly",
+    Func = function()
+        pcall(function()
+            local args = { { { "3", "CompletedTutorial", { Password = 176096284 } } } }
+            game:GetService("ReplicatedStorage"):WaitForChild("CatNet"):WaitForChild("Cat"):FireServer(unpack(args))
+        end)
+    end,
+})
+
+OtherRight:AddButton({
+    Text = "Infinite Yield",
+    Tooltip = "Load the Infinite Yield admin commands",
+    Func = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+    end,
+})
+
+local OtherLeft2 = Tabs.Other:AddLeftGroupbox("Auto Farm KM")
+
+local isKmActive = false
+
+OtherLeft2:AddToggle("AutoKM", {
+    Text = "Enable Auto KM",
+    Tooltip = "Auto fly between two points to farm kilometers",
+    Default = false,
+    Callback = function(v)
+        isKmActive = v
+        if isKmActive then
+            task.spawn(function()
+                local flightHeight = 500
+                local speed = 550
+                while isKmActive do
+                    local char = LocalPlayer.Character
+                    local hum = char and char:FindFirstChild("Humanoid")
+                    if hum and hum.SeatPart then
+                        local car = hum.SeatPart.Parent
+                        if car:FindFirstChild("Body") and car.Body:FindFirstChild("#Weight") then
+                            car.PrimaryPart = car.Body["#Weight"]
+                        end
+                        local carPrimaryPart = car.PrimaryPart or (car:FindFirstChild("Body") and car.Body:FindFirstChild("#Weight"))
+                        if carPrimaryPart then
+                            local location1 = Vector3.new(-6205.2983, flightHeight, 8219.8535)
+                            local location2 = Vector3.new(-7594.5410, flightHeight, 5130.9526)
+                            repeat
+                                task.wait()
+                                if not (hum.SeatPart) or not isKmActive then break end
+                                carPrimaryPart.AssemblyLinearVelocity = (location1 - carPrimaryPart.Position).Unit * speed
+                                car:PivotTo(CFrame.lookAt(carPrimaryPart.Position, location1))
+                            until (carPrimaryPart.Position - location1).Magnitude < 50
+                            carPrimaryPart.AssemblyLinearVelocity = Vector3.zero
+                            repeat
+                                task.wait()
+                                if not (hum.SeatPart) or not isKmActive then break end
+                                carPrimaryPart.AssemblyLinearVelocity = (location2 - carPrimaryPart.Position).Unit * speed
+                                car:PivotTo(CFrame.lookAt(carPrimaryPart.Position, location2))
+                            until (carPrimaryPart.Position - location2).Magnitude < 50
+                            carPrimaryPart.AssemblyLinearVelocity = Vector3.zero
+                        end
+                    end
+                    task.wait(1)
+                end
+            end)
+        end
+    end,
+})
+
+local OtherRight2 = Tabs.Other:AddRightGroupbox("Game Settings")
+
+OtherRight2:AddToggle("FPSBoost", {
+    Text = "FPS Boost",
+    Tooltip = "Reduce graphics quality for better performance",
+    Default = false,
+    Callback = function(Value)
+        if Value then
+            for _, v in pairs(game:GetDescendants()) do
+                if v:IsA("Part") or v:IsA("MeshPart") or v:IsA("UnionOperation") then
+                    v.Material = Enum.Material.SmoothPlastic
+                    v.Reflectance = 0
+                elseif v:IsA("Decal") or v:IsA("Texture") then
+                    v.Transparency = 1
+                elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+                    v.Enabled = false
+                end
+            end
+            settings().Rendering.QualityLevel = 1
+            game.Lighting.GlobalShadows = false
+        end
+    end,
+})
+
+-- ============================================================
+-- MUSIC PAGE
+-- ============================================================
+
+local camera = workspace.CurrentCamera
+local musicSound = Instance.new("Sound")
+musicSound.Parent = camera
+musicSound.Volume = 1
+musicSound.Looped = false
+
+local songs = {
+    {Id = 102530888109784, Name = "No limit Ice ice"},
+    {Id = 86793099693274, Name = "PUFF ME UP SUPAFLY"},
+    {Id = 104642889770966, Name = "Thug Love"},
+    {Id = 123193066922226, Name = "MYDAY HELLMERRY"},
+    {Id = 96349817794138, Name = "XXXX"},
+    {Id = 105433463687285, Name = "Alam mo ba girl Hev Abi"},
+    {Id = 78338689906576, Name = "Marikit Sa Dilim"},
+    {Id = 80186643942739, Name = "Kung Ako Sayo"},
+    {Id = 116809617492226, Name = "6lock"},
+    {Id = 105849669299967, Name = "Walang Pag-Ibig"},
+    {Id = 72274745745781, Name = "Pagsamo"},
+    {Id = 82410487906541, Name = "Bakit Nga Ba Mahal Kita"},
+    {Id = 1188403994693034, Name = "Masaya Ka Sa Iba"},
+    {Id = 79311041168107, Name = "Oksihina"},
+    {Id = 118668717534464, Name = "Multo"},
+    {Id = 119536408246566, Name = "Eroplanong Papel"},
+    {Id = 104973165878865, Name = "Bulong"},
+    {Id = 104293367124017, Name = "Kundiman"},
+    {Id = 81413378667534, Name = "Kung Wala Ka"},
+    {Id = 116237878392921, Name = "Bumalik Kana Sakin"},
+    {Id = 99019663546064, Name = "Rebound"},
+    {Id = 120403965756395, Name = "Nasa Puso Ka Parin"},
+    {Id = 86777554622462, Name = "Magkaiba"},
+    {Id = 106174792478284, Name = "Love attack"},
+    {Id = 75822084529419, Name = "Alipin"},
+    {Id = 129046939580756, Name = "The Woman Who Can't Be Moved"},
+    {Id = 100747716273742, Name = "Mahika - TJ Monterde Live"},
+    {Id = 124820719478947, Name = "Tingin - Cup of Joe Live"},
+    {Id = 90591472148973, Name = "Heaven Knows - Rock Version"},
+    {Id = 113762943787847, Name = "Hey Crush - Joshua Garcia"},
+    {Id = 94475074502605, Name = "Alam Mo Ba Girl - Hev Abi"},
+    {Id = 78426236518475, Name = "Para Sa Streets - Hev Abi"},
+    {Id = 86700413156316, Name = "Randomantic - TJ Monterde"},
+    {Id = 108873659010908, Name = "Babaero - Hev Abi Soul AI"},
+    {Id = 139463481930838, Name = "Papap Dol Budots Remix"},
+    {Id = 88690983161170, Name = "Baduy! - Vvink"},
+    {Id = 71879611226471, Name = "Hanggang Sa Huli - Alisson Shore"},
+    {Id = 109046857444579, Name = "Urong Sulong - Alisson Shore"},
+    {Id = 96259697252611, Name = "Byahe - Jroa"},
+    {Id = 88881552063453, Name = "Arizona B Budots"},
+    {Id = 93542593797773, Name = "Co-Pilot - Jush Hugh"},
+    {Id = 78487275982635, Name = "Salamin Salamin by Eric"},
+    {Id = 115816944184683, Name = "Malay Ko Daniel Padilla"},
+    {Id = 139751146414163, Name = "Buhay ng Gangsta"},
+    {Id = 111330689779749, Name = "Rock that body Budots"},
+    {Id = 116909196354204, Name = "Opalite x Golden Budots"},
+    {Id = 112590536755182, Name = "Sabi Ko Na Barbie Budots"},
+    {Id = 86273886532794, Name = "Iris by Goo Goo Dolls Rock"},
+    {Id = 105897803731104, Name = "Wala Na Pag Ibig by Drei"},
+    {Id = 108769896869101, Name = "INTROHAN NATIN by Hev Abi"},
+    {Id = 131178324358019, Name = "Alam Ko Na by DENY"},
+    {Id = 114182593972695, Name = "Kabute"},
+    {Id = 93272267476694, Name = "Baliw by SUD"},
+    {Id = 91241303056228, Name = "Namumula by Maki"},
+    {Id = 116695707585893, Name = "Kailan? by Maki"},
+    {Id = 80660014894209, Name = "All or Nothing by Michael P."},
+    {Id = 113463168801116, Name = "Kung Sakali by Michael P."},
+    {Id = 104348021759246, Name = "Two Times Budots"},
+    {Id = 71275570481350, Name = "Migrain by Moonstar88"},
+    {Id = 78446156193949, Name = "Fixing a Broken Heart"},
+    {Id = 126606110469298, Name = "Officially Missing You"},
+    {Id = 133257180884988, Name = "Torete"},
+    {Id = 92211397826543, Name = "Panis Ka Boy Remix"},
+    {Id = 79902104729560, Name = "Maligayang Pasko"},
+    {Id = 83553933296460, Name = "Magkakasama sa Pasko 2013"},
+    {Id = 120200330391730, Name = "Thank you for the love 2015"},
+    {Id = 122893796050555, Name = "Ngayong Pasko 2010"},
+}
+
+local function playSong(id)
+    if musicSound.IsPlaying then musicSound:Stop() end
+    musicSound.SoundId = "rbxassetid://" .. tostring(id)
+    musicSound:Play()
+end
+
+local MusicLeft = Tabs.Music:AddLeftGroupbox("Controls")
+
+MusicLeft:AddButton({
+    Text = "Stop Music",
+    Tooltip = "Stop the currently playing song",
+    Func = function()
+        if musicSound.IsPlaying then musicSound:Stop() end
+    end,
+})
+
+local MusicRight = Tabs.Music:AddRightGroupbox("Playlist")
+
+for _, s in ipairs(songs) do
+    MusicRight:AddButton({
+        Text = s.Name,
+        Tooltip = "Play this song",
+        Func = function() playSong(s.Id) end,
+    })
+end
+
+-- ============================================================
+-- SERVER PAGE
+-- ============================================================
+
+local ServerLeft = Tabs.Server:AddLeftGroupbox("Management")
+
+ServerLeft:AddButton({
+    Text = "Rejoin Server",
+    Tooltip = "Rejoin the current server",
+    Func = function()
+        local ts = game:GetService("TeleportService")
+        ts:Teleport(game.PlaceId, LocalPlayer)
+    end,
+})
+
+ServerLeft:AddButton({
+    Text = "Swap Server (Hop)",
+    Tooltip = "Teleport to a random different server",
+    Func = function()
+        local Http = game:GetService("HttpService")
+        local TPS = game:GetService("TeleportService")
+        local Api = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Desc&limit=100"
+        local function ListServers(cursor)
+            local Raw = game:HttpGet(Api .. ((cursor and "&cursor=" .. cursor) or ""))
+            return Http:JSONDecode(Raw)
+        end
+        local Next
+        repeat
+            local Servers = ListServers(Next)
+            for i, v in next, Servers.data do
+                if v.playing < v.maxPlayers and v.id ~= game.JobId then
+                    TPS:TeleportToPlaceInstance(game.PlaceId, v.id)
+                    break
+                end
+            end
+            Next = Servers.nextPageCursor
+        until not Next
+    end,
+})
+
+ServerLeft:AddButton({
+    Text = "Small Server",
+    Tooltip = "Find and join a server with fewer players",
+    Func = function()
+        local Http = game:GetService("HttpService")
+        local TPS = game:GetService("TeleportService")
+        local Api = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
+        local function ListServers(cursor)
+            local Raw = game:HttpGet(Api .. ((cursor and "&cursor=" .. cursor) or ""))
+            return Http:JSONDecode(Raw)
+        end
+        local Next
+        repeat
+            local Servers = ListServers(Next)
+            for i, v in next, Servers.data do
+                if v.playing < v.maxPlayers and v.id ~= game.JobId then
+                    TPS:TeleportToPlaceInstance(game.PlaceId, v.id)
+                    break
+                end
+            end
+            Next = Servers.nextPageCursor
+        until not Next
+    end,
+})
+
+-- ============================================================
+-- GRADIENT OVERLAY (KEPT FROM ORIGINAL)
+-- ============================================================
+
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local THIN_BORDER = 1.0
+local WHITE_GRADIENT = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(200, 200, 200)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
+})
+
+local function ApplyXenonGradient(v)
+    if v:IsA("UIStroke") then
+        v.Enabled = true
+        v.Color = Color3.fromRGB(255, 255, 255)
+        local grad = v:FindFirstChild("NexifyGrad") or Instance.new("UIGradient")
+        grad.Name = "NexifyGrad"
+        grad.Color = WHITE_GRADIENT
+        grad.Rotation = 90
+        grad.Parent = v
+        if v.Parent and (v.Parent:IsA("TextLabel") or v.Parent:IsA("TextButton") or v.Parent:IsA("TextBox")) then
+            v.Thickness = 0.8
+            v.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+        else
+            v.Thickness = THIN_BORDER
+            v.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        end
+        if v.Parent and v.Parent:IsA("GuiObject") then
+            v.Parent.BorderSizePixel = 0
+        end
+    end
+end
+
+for _, v in pairs(PlayerGui:GetDescendants()) do ApplyXenonGradient(v) end
+PlayerGui.DescendantAdded:Connect(function(v) ApplyXenonGradient(v) end)
+
+-- ============================================================
+-- SENDLOG / WATERMARK (KEPT FROM ORIGINAL)
+-- ============================================================
+
+local LOGO_ICON = "rbxassetid://97284264544201"
+
+local function SendLog()
+    local target = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("Screen"):WaitForChild("Labels"):WaitForChild("HungerLabels")
+    for _, child in pairs(target:GetChildren()) do
+        if child:IsA("GuiObject") or child:IsA("UIComponent") then child:Destroy() end
+    end
+    target.BackgroundTransparency = 1
+    local f = Instance.new("Frame")
+    f.Name = "NexifyHub_Premium"
+    f.Parent = target
+    f.Size = UDim2.new(0, 160, 0, 34)
+    f.Position = UDim2.new(0, -2, 0, -5)
+    f.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    f.BackgroundTransparency = 0.1
+    f.BorderSizePixel = 0
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(1, 0)
+    corner.Parent = f
+    local s = Instance.new("UIStroke")
+    s.Thickness = 2
+    s.Color = Color3.fromRGB(139, 92, 246)
+    s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    s.Parent = f
+    local icon = Instance.new("ImageLabel")
+    icon.Parent = f
+    icon.Size = UDim2.new(0, 45, 0, 18)
+    icon.Position = UDim2.new(0, 10, 0.5, -9)
+    icon.BackgroundTransparency = 1
+    icon.Image = LOGO_ICON
+    icon.ScaleType = Enum.ScaleType.Fit
+    local title = Instance.new("TextLabel")
+    title.Parent = f
+    title.Size = UDim2.new(1, -65, 0, 16)
+    title.Position = UDim2.new(0, 60, 0, 1)
+    title.Text = "NEXIFY HUB"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 12
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.BackgroundTransparency = 1
+    local sub = Instance.new("TextLabel")
+    sub.Parent = f
+    sub.Size = UDim2.new(1, -65, 0, 16)
+    sub.Position = UDim2.new(0, 60, 0, 15)
+    sub.Text = "Free"
+    sub.TextColor3 = Color3.fromRGB(255, 255, 255)
+    sub.Font = Enum.Font.GothamBold
+    sub.TextSize = 12
+    sub.TextXAlignment = Enum.TextXAlignment.Left
+    sub.BackgroundTransparency = 1
+end
+
+pcall(SendLog)
+
+-- ============================================================
+-- BUTTON SOUND & ICON REPLACE (KEPT FROM ORIGINAL)
+-- ============================================================
+
+local buttonSound = game:GetService("ReplicatedStorage"):WaitForChild("Sounds"):WaitForChild("ButtonClick")
+buttonSound:Stop()
+buttonSound.SoundId = "rbxassetid://876939830"
+buttonSound.Volume = 10
+buttonSound.PlaybackSpeed = 1
+buttonSound:Play()
+buttonSound:GetPropertyChangedSignal("SoundId"):Connect(function()
+    if buttonSound.SoundId ~= "rbxassetid://876939830" then
+        buttonSound.SoundId = "rbxassetid://876939830"
+        buttonSound.Volume = 10
+    end
+end)
+
+local function ReplaceIcons()
+    local topLabels = PlayerGui:WaitForChild("Screen"):WaitForChild("Labels"):WaitForChild("TopLabels")
+    local cashLabel = topLabels:WaitForChild("Cash"):WaitForChild("ImageLabel")
+    cashLabel.Image = "rbxassetid://95066267081116"
+    local baryaLabel = topLabels:WaitForChild("Barya"):WaitForChild("ImageLabel")
+    baryaLabel.Image = "rbxassetid://71830499451478"
+end
+
+pcall(ReplaceIcons)
+
+-- ============================================================
+-- UI SETTINGS (OBSIDIAN ADDONS)
+-- ============================================================
+
+local MenuGroup = Tabs["UI Settings"]:AddLeftGroupbox("Menu", "wrench")
+
+MenuGroup:AddToggle("KeybindMenuOpen", {
+    Default = Library.KeybindFrame.Visible,
+    Text = "Open Keybind Menu",
+    Callback = function(value)
+        Library.KeybindFrame.Visible = value
+    end,
+})
+MenuGroup:AddToggle("ShowCustomCursor", {
+    Text = "Custom Cursor",
+    Default = true,
+    Callback = function(Value)
+        Library.ShowCustomCursor = Value
+    end,
+})
+MenuGroup:AddDivider()
+MenuGroup:AddLabel("Menu bind"):AddKeyPicker("MenuKeybind", { Default = "RightControl", NoUI = true, Text = "Menu keybind" })
+MenuGroup:AddButton("Unload", function() Library:Unload() end)
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+ThemeManager:SetFolder("NexifyHub")
+SaveManager:SetFolder("NexifyHub/DiselNSteel")
+SaveManager:BuildConfigSection(Tabs["UI Settings"])
+ThemeManager:ApplyToTab(Tabs["UI Settings"])
+SaveManager:LoadAutoloadConfig()
+
+-- ============================================================
+-- STARTUP NOTIFICATION
+-- ============================================================
+
+Library:Notify({
+    Title = "NEXIFY HUB",
+    Description = "Obsidian UI loaded successfully!",
+    Time = 3,
+})
